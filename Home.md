@@ -76,3 +76,7 @@ An example bug fix commit message:
     couldn't be properly instantiated. Fixed.
 
     Signed-off-by: Helio Perroni Filho <mail@xperroni.me>
+
+## Handling Bugs
+
+While there is an assigned integration tester to the project, anyone can report bugs as they find them. Be sure to report bugs through the [Issues](https://github.com/whats-in-a-name/CarND-Capstone/issues) page, assigning both the integration tester and the member responsible for the defective module.
