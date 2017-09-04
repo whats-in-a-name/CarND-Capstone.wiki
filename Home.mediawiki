@@ -97,12 +97,14 @@ When committing changes remember to sign them off with the `-s` option, that is:
 
 Always add a commit message with the following format:
 
-    <bugfix / feature>: <short description>
     
-    <extendded description>
+    bugfix / feature: short description
+    
+    Extendded description.
 
 An example feature addition commit message:
 
+    
     feature: Running ROS images
     
     A tutorial and example configuration files were added showing how ROS
@@ -112,6 +114,7 @@ An example feature addition commit message:
 
 An example bug fix commit message:
 
+    
     bugfix: Image names with '/' character
     
     A bug was found where images with names containing the '/' character
