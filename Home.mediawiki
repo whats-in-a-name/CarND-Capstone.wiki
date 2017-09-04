@@ -61,6 +61,28 @@ Now <code>cd</code> to the Capstone project <code>ros</code> folder and enter th
 
 The project should build without issues.
 
+== Project Board ==
+
+The [https://github.com/orgs/whats-in-a-name/projects/1 Project Board] shows open and closed project issues organized in four categories:
+
+* '''Backlog''' - Issues that can't or won't be worked on at the moment;
+* '''Ready''' - Issues not yet worked on, but that can be started immediately;
+* '''In Progress''' - Issues that are currently being worked on;
+* '''Done''' - Issues that have already been resolved.
+
+When adding, working on or closing project issues, remember to place them on the correct column. See the [https://help.github.com/articles/adding-issues-and-pull-requests-to-a-project-board/ documentation] for details.
+
+== Handling Issues ==
+
+[https://github.com/whats-in-a-name/CarND-Capstone/issues Issues] are used to record implementation tasks, both feature additions and bug fixes. When creating an issue, remember to fill all fields:
+
+* '''Assignees''' - Add the team leader and either yourself or the corresponding node maintainer;
+* '''Labels''' - Add ''bug'' for bug reports and ''enhancement'' for feature requests;
+* '''Projects''' - Add the System Integration (Capstone) project;
+* '''Milestone''' - Add the node that is related to the issue.
+
+While there is an assigned integration tester to the project, anyone can report bugs as they find them. 
+
 == Repository Management ==
 
 When pulling commits from the remote repository, prefer to use the command below:
@@ -96,7 +118,3 @@ An example bug fix commit message:
     couldn't be properly instantiated. Fixed.
     
     Signed-off-by: Helio Perroni Filho <mail@xperroni.me>
-
-== Handling Bugs ==
-
-While there is an assigned integration tester to the project, anyone can report bugs as they find them. Be sure to report bugs through the [https://github.com/whats-in-a-name/CarND-Capstone/issues Issues] page, assigning both the integration tester and the member responsible for the defective module.
