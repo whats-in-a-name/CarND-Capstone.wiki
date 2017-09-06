@@ -47,6 +47,7 @@ Once the development environment is set up, clone the repository in the usual wa
 For running ROS inside a Docker container there's the additional option of using [https://github.com/xperroni/dokka/ DOKKA] to integrate the container to the host environment, so the ROS toolchain can be used alongside IDE's and other tools installed on the host OS. [https://github.com/xperroni/dokka/blob/master/docs/ROS.md This tutorial] covers most of the steps needed to use DOKKA in the Capstone project, but some additional work is needed to make all dependencies available. Open a shell session and enter the commands below to install required Python and ROS packages to the ROS image:
 
     $ dokka root osrf/ros:kinetic-desktop-full
+    # apt-get update
     # apt-get install sudo wget python-eventlet python-flask python-pip
     # pip install attrdict flask-socketio
     # bash <(wget -q -O - https://bitbucket.org/DataspeedInc/dbw_mkz_ros/raw/default/dbw_mkz/scripts/sdk_install.bash)
