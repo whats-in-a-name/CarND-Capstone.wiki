@@ -52,7 +52,7 @@ For running ROS inside a Docker container there's the additional option of using
     # pip install attrdict flask-socketio
     # bash <(wget -q -O - https://bitbucket.org/DataspeedInc/dbw_mkz_ros/raw/default/dbw_mkz/scripts/sdk_install.bash)
     # exit
-    dokka commit osrf/ros:kinetic-desktop-full
+    $ dokka commit osrf/ros:kinetic-desktop-full
 
 Now <code>cd</code> to the Capstone project <code>ros</code> folder and enter the commands below:
 
