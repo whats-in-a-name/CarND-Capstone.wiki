@@ -1,0 +1,67 @@
+Installing ROS from a Docker image keeps its tools and dependencies isolated from your host environment, thus avoiding any version conflicts. Basic setup is also very easy: just download the appropriate image and you're done. However the interface between host OS and Docker container can be troublesome, and the official ROS images all require a degree of customization before they can be used on Udacity's Capstone Project.
+
+This guide provides a step-by-step for configuring a custom ROS Docker image and running it with [https://github.com/xperroni/dokka DOKKA], which provides a convenient interface between Docker containers and host environments. It assumes an Ubuntu Linux host environment and BASH shell environment, with <code>git</code> pre-installed.
+
+= Install Docker =
+
+Docker installation is covered [https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/ here]. Remember to also [https://docs.docker.com/engine/installation/linux/linux-postinstall/ enable Docker access to non-root users].
+
+= Install DOKKA =
+
+To install DOKKA, open a shell session and enter the commands below:
+
+    $ cd $HOME
+    $ sudo apt-get install screen
+    $ git clone https://github.com/xperroni/dokka.git
+    $ mkdir -p bin
+    $ ln -s dokka/scripts/dokka.sh bin/dokka
+    $ echo 'export PATH=$HOME/bin:$PATH' >> .bashrc
+
+The above will clone DOKKA's repository to your home folder, link the main <code>dokka.sh</code> script to a name inside the <code>bin/</code> subfolder, and add the folder to your <code>PATH</code> environment variable. This last step may be skipped if the folder is already listed in <code>PATH</code>; you can type <code>echo $PATH</code> to check. If you do enter the last line above, restart the shell session afterwards to reflect the changes to the <code>.bashrc</code> settings file.
+
+= Download and customize the ROS image =
+
+If you haven't already, clone the Capstone Project repository, then use the <code>./build.sh</code> script to run the <code>Dockerfile</code> included in it:
+
+    $ git clone https://github.com/whats-in-a-name/CarND-Capstone.git
+    $ cd CarND-Capstone/docker
+    $ ./build.sh
+
+This will automatically download a Docker image for ROS (version ''Kinect Kame'') and customize it with required packages. The customized image will be saved to Docker's local image registry as <code>carnd:p33</code> (i.e. the third project of the nanodegree's third term).
+
+Depending of your host system configuration, you might have to further customize the image by adding NVIDIA drivers. The details will depend on your host's specific setup, but the general procedure is to create a ROS container in root mode using <code>dokka root</code>, install the needed drivers, stop the container, and then commit it as a new image using <code>dokka commit</code>.
+
+For example, if you have installed the <code>nvidia-375</code> drivers from Ubuntu's package registry via APT, then you have to do the same to the ROS image using the coomands below:
+
+    $ dokka root carnd:p33
+    # apt-get install -y --no-install-recommends nvidia-375
+    # exit
+    $ dokka commit carnd:p33
+
+Finally, you should provide DOKKA configuration files for the customized ROS image. These can be copied from the setup for the default <code>osrf/ros:kinetic-desktop-full</code> image using the commands below:
+
+    $ mkdir -p ~/dokka/scripts/carnd/p33
+    $ cd ~/dokka/scripts/carnd/p33
+    $ cp ../../osrf/ros/kinetic-desktop-full/*.bashrc .
+
+= Running the ROS environment =
+
+To start the ROS container and attach it to your current shell session, enter the <code>CarND-Capstone</code> folder and type:
+
+    $ dokka plug carnd:p33
+
+This should start a new <code>screen</code> session with the string <code>(carnd:p33)</code> added to the left of the prompt. Running <code>docker ps -a</code> should show a running container, for example:
+
+    (carnd:p33) $ docker ps -a
+    CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                      PORTS               NAMES
+    59e99aa84ba5        carnd:p33           "/ros_entrypoint.sh b"   11 seconds ago      Up 10 seconds                                   carnd_p33
+
+Download the latest version of the [https://github.com/udacity/CarND-Capstone/releases/ simulator] and extract it under <code>CarND-Capstone</code>, then build and run the system:
+
+    (carnd:p33) $ cd ros/
+    (carnd:p33) $ ./build.sh
+    (carnd:p33) $ roslaunch launch/styx.launch
+
+The launcher will ask for the path to the simulator (the prompt is easy to miss, since it is printed among many other status messages). Be sure to enter the ''absolute path'' to the executable: do not use variables or the <code>~</code> symbol. If the simulator launch fails, you can launch it manually from outside the DOKKA session.
+
+DOKKA sessions run inside <code>screen</code> and can therefore span multiple tabs. New tabs can be created by typing <code>Ctrl+a c</code> (i.e. first type <code>Ctrl+a</code>, then release the keys and type <code>c</code>). Use <code>Ctrl+a n</code> (for "next") and <code>Ctrl+a p</code> (for "previous") to move along tabs.
