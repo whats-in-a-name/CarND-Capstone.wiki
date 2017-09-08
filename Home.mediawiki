@@ -52,9 +52,9 @@ Once the development environment is set up, clone the repository in the usual wa
 * '''Milestone''' - Add the package that is related to the issue, or ''Infrastructure'' if the issue is related to the development environment (ROS toolchain, etc).
 
 While there is an assigned integration tester to the project, anyone can report bugs as they find them. Consider structuring bug reports in the following sections:
-<br><br>
+
 '''Steps to Reproduce'''
-<br><br>
+
 Provide a step-by-step for reproducing the issue.
 
 '''Expected Behavior'''
