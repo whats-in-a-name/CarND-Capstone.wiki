@@ -42,17 +42,6 @@ Once the development environment is set up, clone the repository in the usual wa
 * <code>build.sh</code> builds all packages in isolated mode, so that nodes with equal names can coexist in different packages. It can build packages in Release mode (the default) or debug mode (using <code>./build.sh Debug</code>). When switching between Release and Debug builds, the script keeps a copy of the previous build's files in a subfolder, so that the build process doesn't have to start from scratch each time; 
 * <code>clean.sh</code> removes all current build files, making possible to force a full rebuild.
 
-== Project Board ==
-
-The [https://github.com/orgs/whats-in-a-name/projects/1 Project Board] shows open and closed project issues organized in four categories:
-
-* '''Backlog''' - Issues that can't or won't be worked on at the moment;
-* '''Ready''' - Issues not yet worked on, but that can be started immediately;
-* '''In Progress''' - Issues that are currently being worked on;
-* '''Done''' - Issues that have already been resolved.
-
-When adding, working on or closing project issues, remember to place them on the correct column. See the [https://help.github.com/articles/adding-issues-and-pull-requests-to-a-project-board/ documentation] for details.
-
 == Handling Issues ==
 
 [https://github.com/whats-in-a-name/CarND-Capstone/issues Issues] are used to record implementation tasks, both feature additions and bug fixes. When creating an issue, remember to fill all fields:
@@ -60,9 +49,36 @@ When adding, working on or closing project issues, remember to place them on the
 * '''Assignees''' - Add the team leader and either yourself or the corresponding node maintainer;
 * '''Labels''' - Add ''bug'' for bug reports and ''enhancement'' for feature requests;
 * '''Projects''' - Add the System Integration (Capstone) project;
-* '''Milestone''' - Add the node that is related to the issue.
+* '''Milestone''' - Add the package that is related to the issue, or ''Infrastructure'' if the issue is related to the development environment (ROS toolchain, etc).
 
-While there is an assigned integration tester to the project, anyone can report bugs as they find them. 
+While there is an assigned integration tester to the project, anyone can report bugs as they find them. Consider structuring bug reports in the following sections:
+<br><br>
+'''Steps to Reproduce'''
+<br><br>
+Provide a step-by-step for reproducing the issue.
+
+'''Expected Behavior'''
+
+Describe what, in your view, the system should do after the specified steps were taken.
+
+'''Actual Behavior'''
+
+What the system actually does in place of the expected behavior.
+
+'''Notes'''
+
+Any further information that may help identity the cause of the bug.
+
+See [https://github.com/whats-in-a-name/CarND-Capstone/issues/9 here] for an example.
+
+'''Always''' create an issue as soon as you identify a possible bug or come up with an idea for a relevant feature. Some issues may end up not being worked on due to time and other resource constraints, but even then they're useful as a record of teammates' ideas and impressions on the project. After creating an issue, add it to the appropriate column in the [https://github.com/orgs/whats-in-a-name/projects/1 Project Board]:
+
+* '''Backlog''' - Issues that can't or won't be worked on at the moment;
+* '''Ready''' - Issues not yet worked on, but that can be started immediately;
+* '''In Progress''' - Issues that are currently being worked on;
+* '''Done''' - Issues that have already been resolved.
+
+New issues will start either in column '''Backlog''' or '''Ready''' depending on whether they're held up by some dependency. As you start working on an issue, remember to move it to column '''In Progress''', and to '''Done''' after you're finished. See GitHub's Project Board [https://help.github.com/articles/adding-issues-and-pull-requests-to-a-project-board/ documentation] for details on how to perform those tasks.
 
 == Repository Management ==
 
