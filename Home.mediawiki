@@ -95,26 +95,30 @@ When committing changes remember to sign them off with the `-s` option, that is:
 Always add a commit message with the following format:
 
     
-    bugfix / feature: short description
+    <bugfix / feature>: <short description>
     
-    Extendded description.
+    <Extendded description.>
+    
+    <Resolves / See>: #<Issue number>
 
 An example feature addition commit message:
 
     
-    feature: Running ROS images
+    feature: Graphical message viewer
     
-    A tutorial and example configuration files were added showing how ROS
-    Docker images can be used with DOKKA.
+    A new "gadgets" package was added to the system. It houses utilities
+    for system debugging and maintenance. Its first component is the
+    plotter node, which renders various system messages in a 2D plot.
     
-    Signed-off-by: Helio Perroni Filho <mail@xperroni.me>
+    Resolves: #8
 
 An example bug fix commit message:
 
     
-    bugfix: Image names with '/' character
+    bugfix: Final waypoints don't follow car pose
     
-    A bug was found where images with names containing the '/' character
-    couldn't be properly instantiated. Fixed.
+    Final waypoints failed to reflect the current car pose. Fixed.
     
-    Signed-off-by: Helio Perroni Filho <mail@xperroni.me>
+    Resolves: #9
+
+In both messages above the <code>Resolves</code> [https://help.github.com/articles/closing-issues-using-keywords/ keyword] is used to reference and automatically close the referenced issue. Sometimes however a single commit won't be enough to close an Issue; in that case use <code>See</code> instead, so the Issue is referenced without being closed.
