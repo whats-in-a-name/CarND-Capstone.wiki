@@ -95,11 +95,11 @@ When committing changes remember to sign them off with the `-s` option, that is:
 Always add a commit message with the following format:
 
     
-    <bugfix / feature>: <short description>
+    bugfix / feature: short description
     
-    <Extendded description.>
+    Extendded description.
     
-    <Resolves / See>: #<Issue number>
+    Resolves / See: #<Issue number>
 
 An example feature addition commit message:
 
