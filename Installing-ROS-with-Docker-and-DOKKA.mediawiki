@@ -14,7 +14,7 @@ To install DOKKA, open a shell session and enter the commands below:
     $ sudo apt-get install screen
     $ git clone https://github.com/xperroni/dokka.git
     $ mkdir -p bin
-    $ ln -s $HOME/dokka/scripts/dokka.sh bin/dokka
+    $ ln -s $HOME/dokka/scripts/dokka.sh $HOME/bin/dokka
     $ echo 'export PATH=$HOME/bin:$PATH' >> .bashrc
 
 The above will clone DOKKA's repository to your home folder, link the main <code>dokka.sh</code> script to a name inside the <code>bin/</code> subfolder, and add the folder to your <code>PATH</code> environment variable. This last step may be skipped if the folder is already listed in <code>PATH</code>; you can type <code>echo $PATH</code> to check. If you do enter the last line above, restart the shell session afterwards to reflect the changes to the <code>.bashrc</code> settings file.
